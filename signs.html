@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Дорожные знаки</title>
+
+    <!-- 1. Подключаем библиотеки jQuery и jQuery UI -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
+
+    <!-- 2. Стили для всплывающих подсказок -->
+    <style>
+        .tooltip {
+            position: relative;
+        }
+        .tooltip-ui-tooltip {
+            position: absolute;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 5px;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <p>
+        <img class="tooltip" src="img/signs/1_1.svg" data-hint="Железнодорожный переезд со шлагбаумом" alt="Знак 1">
+        <img class="tooltip" src="img/signs/1_2.svg" data-hint="Железнодорожный переезд без шлагбаума" alt="Знак 2">
+        <img class="tooltip" src="img/signs/1_3_1.svg" data-hint="Приближение к железнодорожному переезду, дальнее предупреждение" alt="Знак 3">
+        <img class="tooltip" src="img/signs/1_3_2.svg" data-hint="Приближение к железнодорожному переезду, ближнее предупреждение" alt="Знак 4">
+        <img class="tooltip" src="img/signs/1_10.svg" data-hint="Осторожно, обрыв" alt="Знак 5">
+    </p>
+    <p>
+        <img class="tooltip" src="img/signs/1_11_1.svg" data-hint="Поворот направо" alt="Знак 6">
+        <img class="tooltip" src="img/signs/1_11_2.svg" data-hint="Поворот налево" alt="Знак 7">
+        <img class="tooltip" src="img/signs/1_12_1.svg" data-hint="Опасные поворот направо" alt="Знак 8">
+        <img class="tooltip" src="img/signs/1_12_2.svg" data-hint="Опасные поворот налево" alt="Знак 9">
+        <img class="tooltip" src="img/signs/1_13.svg" data-hint="Крутой спуск" alt="Знак 10">
+    </p>
+    <p>
+        <img class="tooltip" src="img/signs/1_5.svg" data-hint="Пересечение с трамвайной линией" alt="Знак 11">
+        <img class="tooltip" src="img/signs/1_6.svg" data-hint="Пересечение равнозначных дорог" alt="Знак 12">
+        <img class="tooltip" src="img/signs/1_7.svg" data-hint="Пересечение с круговым движением" alt="Знак 13">
+        <img class="tooltip" src="img/signs/1_8.svg" data-hint="Регулируемый перекрёсток" alt="Знак 14">
+        <img class="tooltip" src="img/signs/1_9.svg" data-hint="Разводной мост" alt="Знак 15">
+    </p>
+
+    <!-- 3. Скрипт для отображения подсказок -->
+    <script>
+        $(function () {
+            $(document).tooltip({
+                items: "img",
+                content: function () {
+                    var $element = $(this);
+                    if ($element.is("img")) {
+                        return $element.data('hint');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

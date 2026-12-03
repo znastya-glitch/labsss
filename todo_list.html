@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo List</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="container">
+        <div id="newtask">
+            <input type="text" placeholder="Введите описание задачи">
+            <button id="push" aria-label="Добавить задачу">
+                <!-- SVG-иконка «плюс» вместо надписи Добавить -->
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                     stroke="#ffffff" stroke-width="2.5" stroke-linecap="round">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+            </button>
+        </div>
+        <div id="tasks"></div>
+    </div>
+
+    <script src="js/todo.js"></script>
+</body>
+</html>
